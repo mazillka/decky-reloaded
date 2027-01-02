@@ -20,6 +20,7 @@ On KDE Plasma (SteamOS) you can instead open `decky-reloaded-installer.desktop` 
 - Installing stops when another plugin loader starts with your session (`systemctl --user`), and DeckyReloaded's log names
   one it finds: two loaders could make Steam's interface crash until DeckyReloaded stopped.
 - A plugin no longer treats a message cut off by a closed connection as a call, and a waiting call is no longer lost.
+- The rescue page can uninstall a plugin and put it back one version.
 
 **New in 1.0.0-pre.3**
 

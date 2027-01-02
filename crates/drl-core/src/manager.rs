@@ -32,7 +32,6 @@ const GONE: &str = "the Python host is gone";
 /// How long a deleted plugin folder may take to come back before the plugin is stopped.
 #[cfg(target_os = "linux")]
 const GONE_WAIT: Duration = Duration::from_secs(10);
-/// How long a plugin may take with `_drl_game_start` or `_drl_game_stop` before nobody waits for it any more.
 /// The exit code a backend in Rust ends with to be started again at once (`EX_TEMPFAIL`).
 pub const RESTART_CODE: i64 = 75;
 const RESTART_AGAIN: Duration = Duration::from_secs(10);
