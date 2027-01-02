@@ -52,6 +52,7 @@ const PluginUninstallModal: FC<PluginUninstallModalProps> = ({ name, title, butt
         await DeckyPluginLoader.frozenPluginsService.invalidate();
         await DeckyPluginLoader.hiddenPluginsService.invalidate();
         await DeckyPluginLoader.pinnedPluginsService.init();
+        await DeckyPluginLoader.loadDividers();
         closeModal?.();
       }}
       bOKDisabled={uninstalling}

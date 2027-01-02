@@ -30,10 +30,11 @@ use crate::routes::{Answer, RouteError, blocking};
 pub(crate) const DATA: [&str; 3] = ["settings", "data", "logs"];
 const DECKY_STORE: &str = "https://plugins.deckbrew.xyz/plugins";
 /// What a plugin's entry in loader.json is removed from when the plugin is.
-const NAME_LISTS: [&str; 5] = [
+const NAME_LISTS: [&str; 6] = [
     "frozenPlugins",
     "hiddenPlugins",
     "pinnedPlugins",
+    "pluginDividers",
     "pluginOrder",
     "disabled_plugins",
 ];

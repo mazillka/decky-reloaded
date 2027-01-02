@@ -3,7 +3,7 @@ import { FC, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaBan, FaExclamationTriangle, FaEyeSlash } from 'react-icons/fa';
 
-import { byOrder } from '../utils/order';
+import { byOrder, linesAbove } from '../utils/order';
 import { useDeckyState } from './DeckyState';
 import PluginPanel from './PluginPanel';
 import { useQuickAccessVisible } from './QuickAccessVisibleState';
@@ -13,6 +13,8 @@ import UpdateBanner from './UpdateBanner';
 import UsageLine from './UsageLine';
 
 const updateDot = { width: '10px', height: '10px', borderRadius: '50%', background: 'orange', flexShrink: 0 };
+
+const divider = { height: '2px', margin: '8px 0', background: 'rgba(255, 255, 255, 0.2)' };
 
 const PluginView: FC<{ vr?: boolean }> = ({ vr }) => {
   const {
@@ -26,24 +28,30 @@ const PluginView: FC<{ vr?: boolean }> = ({ vr }) => {
     activePlugin,
     pluginOrder,
     sortPlugins,
+    dividers,
     setActivePlugin,
     closeActivePlugin,
   } = useDeckyState();
   const visible = useQuickAccessVisible();
   const { t } = useTranslation();
 
-  const pluginList = useMemo(() => {
+  const [pluginList, lines] = useMemo(() => {
     console.log('updating PluginView after changes');
 
-    return [...plugins]
+    const sorted = [...plugins]
       .sort((a, b) =>
         sortPlugins
           ? a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
           : byOrder(pluginOrder, a.name, b.name),
       )
-      .filter((p) => p.content)
-      .filter(({ name }) => !hiddenPlugins.includes(name));
-  }, [plugins, pluginOrder, sortPlugins, hiddenPlugins]);
+      .filter((p) => p.content);
+    // the lines are the user's own grouping, which an alphabetical list would tear apart
+    const names = sorted.map(({ name }) => name);
+    return [
+      sorted.filter(({ name }) => !hiddenPlugins.includes(name)),
+      sortPlugins ? [] : linesAbove(names, hiddenPlugins, dividers),
+    ] as const;
+  }, [plugins, pluginOrder, sortPlugins, hiddenPlugins, dividers]);
 
   const numberOfHidden = hiddenPlugins.filter((name) => !!plugins.find((p) => p.name === name)).length;
 
@@ -92,6 +100,7 @@ const PluginView: FC<{ vr?: boolean }> = ({ vr }) => {
           )}
           {pluginList.map(({ name, icon }) => (
             <PanelSectionRow key={name}>
+              {lines.includes(name) && <div style={divider} />}
               <ButtonItem layout="below" onClick={() => setActivePlugin(name)}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <span style={{ display: 'flex', justifyContent: 'center', width: '24px', flexShrink: 0 }}>

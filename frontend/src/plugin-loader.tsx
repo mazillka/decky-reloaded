@@ -634,6 +634,8 @@ class PluginLoader extends Logger {
       this.deckyState.setPluginOrder(pluginOrder);
     });
 
+    this.loadDividers();
+
     // Grab and set sort plugins setting
     getSetting<boolean>('sortPlugins', false).then((sortPlugins) => {
       this.debug('sortPlugins: ', sortPlugins);
@@ -681,6 +683,10 @@ class PluginLoader extends Logger {
     this.imports.delete(name);
     this.reloadAsked.delete(name);
     this.pluginReloadQueue = this.pluginReloadQueue.filter((plugin) => plugin.name !== name);
+  }
+
+  public async loadDividers() {
+    this.deckyState.setDividers(await getSetting<string[]>('pluginDividers', []));
   }
 
   public unloadPlugin(name: string, skipStateUpdate: boolean = false) {

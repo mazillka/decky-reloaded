@@ -124,15 +124,28 @@ function PluginRow(props: PluginRowProps) {
     onDrop,
   } = props;
   const { name, version } = plugin;
-  const { frozenPlugins, hiddenPlugins, pinnedPlugins, installedPlugins } = useDeckyState();
+  const { frozenPlugins, hiddenPlugins, pinnedPlugins, installedPlugins, dividers, setDividers } = useDeckyState();
   const { frozenPluginsService, hiddenPluginsService, pinnedPluginsService } = DeckyPluginLoader;
   // without those that are gone, which would count toward the most
   const pinned = pinnedPlugins.filter((n) => installedPlugins.some((p) => p.name === n));
+  const saveDividers = (next: string[]) => {
+    setDividers(next);
+    setSetting('pluginDividers', next);
+  };
 
   const showCtxMenu = (e: MouseEvent | GamepadEvent) => {
     showContextMenu(
       <Menu label={name}>
         {onMove && <MenuItem onSelected={onMove}>{t('PluginListIndex.move')}</MenuItem>}
+        {/* where the order is the user's own */}
+        {onMove &&
+          (dividers.includes(name) ? (
+            <MenuItem onSelected={() => saveDividers(dividers.filter((n) => n !== name))}>
+              {t('PluginListIndex.divider_remove')}
+            </MenuItem>
+          ) : (
+            <MenuItem onSelected={() => saveDividers([...dividers, name])}>{t('PluginListIndex.divider_add')}</MenuItem>
+          ))}
         <MenuItem onSelected={() => showModal(<PluginInfoModal name={name} panelError={panelError} />)}>
           {t('PluginFacts.information')}
         </MenuItem>

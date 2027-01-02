@@ -326,6 +326,7 @@ const DeckyErrorBoundary: FC<DeckyErrorBoundaryProps> = ({ error, identifier, re
                           await DeckyPluginLoader.frozenPluginsService.invalidate();
                           await DeckyPluginLoader.hiddenPluginsService.invalidate();
                           await DeckyPluginLoader.pinnedPluginsService.init();
+                          await DeckyPluginLoader.loadDividers();
                           await restartSteam();
                         }),
                       { confirm: true },
