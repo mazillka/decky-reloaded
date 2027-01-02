@@ -21,7 +21,10 @@ function store(t: any, index: () => Promise<Response>) {
     return index();
   });
   const before = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
-  const storage = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) };
+  const storage = {
+    getItem: (k: string) => kept.get(k) ?? null,
+    setItem: (k: string, v: string) => void kept.set(k, v),
+  };
   Object.defineProperty(globalThis, 'localStorage', { value: storage, configurable: true });
   t.after(() =>
     before ? Object.defineProperty(globalThis, 'localStorage', before) : delete (globalThis as any).localStorage,
